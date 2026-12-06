@@ -16,7 +16,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-DATA_PATH = os.path.join("data", "WA_Fn-UseC_-Telco-Customer-Churn.csv")
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(APP_DIR, "data", "WA_Fn-UseC_-Telco-Customer-Churn.csv")
+# Same dataset, published by IBM - used when the CSV is not in data/
+FALLBACK_URL = ("https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/"
+                "master/data/Telco-Customer-Churn.csv")
 GITHUB_URL = "https://github.com/Abiyad-Islam/Telco-Customer-Churn-Prediction-Retention-Strategy"
 RANDOM_STATE = 42
 NUM_COLS = ["tenure", "MonthlyCharges", "TotalCharges"]
@@ -25,9 +29,17 @@ st.set_page_config(page_title="Telco Churn Risk Scorer", page_icon="📉", layou
 
 
 # --------------------------------------------------------------------------- data & model
-@st.cache_data
+@st.cache_data(show_spinner="Loading customer data...")
 def load_data():
-    df = pd.read_csv(DATA_PATH)
+    if os.path.exists(DATA_PATH):
+        df = pd.read_csv(DATA_PATH)
+    else:
+        try:
+            df = pd.read_csv(FALLBACK_URL)
+        except Exception:
+            st.error("Customer data not found. Add `WA_Fn-UseC_-Telco-Customer-Churn.csv` "
+                     "from Kaggle to the `data/` folder of the repository.")
+            st.stop()
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce").fillna(0)
     df["Churn"] = df["Churn"].map({"Yes": 1, "No": 0})
     df["SeniorCitizen"] = df["SeniorCitizen"].map({1: "Yes", 0: "No"})
