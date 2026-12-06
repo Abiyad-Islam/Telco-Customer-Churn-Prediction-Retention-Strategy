@@ -1,8 +1,8 @@
 # 📉 Telco Customer Churn: Prediction & Retention Strategy
 
+[![Live App](https://img.shields.io/badge/Live%20App-Open%20in%20Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://telco-customer-churn-prediction-retention-strategy-pmtwlhyuy4h.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 An end-to-end business analytics project that predicts which telecom customers are about to leave, explains why, and estimates what a targeted retention campaign is worth.
@@ -11,6 +11,8 @@ An end-to-end business analytics project that predicts which telecom customers a
 
 > ### 🎯 The bottom line
 > Contacting the **20% highest-risk customers** reaches **50% of all churners**, **2.5× better than random**. With a $50 offer, that is worth an estimated **$13,850 net benefit per 1,409 customers**, peaking at **$15,500** when the top 40% are targeted.
+>
+> 👉 **[Try the live app](https://telco-customer-churn-prediction-retention-strategy-pmtwlhyuy4h.streamlit.app/)**: score a customer or run your own campaign scenario.
 
 ---
 
@@ -98,11 +100,17 @@ The campaign pays off when the offer is cheap or effective. It loses money at **
 
 ## 🖥 Interactive app
 
+**[▶ Open the live app](https://telco-customer-churn-prediction-retention-strategy-pmtwlhyuy4h.streamlit.app/)**
+
+| Score a customer | Simulate a campaign |
+|---|---|
+| ![Risk scorer](images/app_scorer.png) | ![Campaign simulator](images/app_simulator.png) |
+
 The Streamlit app (`app.py`) lets a retention manager:
 - **Score a customer:** enter a profile and get churn probability, risk band, the main drivers and suggested actions.
 - **Simulate a campaign:** change the share targeted, offer cost, customer value and success rate, and see the net benefit update live.
 
-Run it locally with `streamlit run app.py` (see below).
+You can also run it locally with `streamlit run app.py` (see below).
 
 ## 📂 Outputs
 
@@ -141,7 +149,7 @@ Telco-Customer-Churn-Prediction-Retention-Strategy/
 ├── telco_churn_analysis.ipynb   # full analysis notebook
 ├── app.py                       # Streamlit app
 ├── data/                        # Telco Customer Churn CSV (download from Kaggle)
-├── images/                      # charts used in this README
+├── images/                      # charts and app screenshots
 ├── outputs/                     # risk scores and result tables (created by the notebook)
 ├── requirements.txt
 ├── LICENSE
